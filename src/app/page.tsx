@@ -1,15 +1,37 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useToast } from '@/hooks/use-toast';
 import type { Mcq } from '@/types';
 import { generateMcqsAction } from './actions';
 import { Icons } from '@/components/icons';
-import PdfUpload from '@/components/pdf-upload';
 import McqList from '@/components/mcq-list';
 import McqSkeletons from '@/components/mcq-skeletons';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertTriangle } from 'lucide-react';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const PdfUploadSkeleton = () => (
+  <Card className="w-full max-w-lg mx-auto animate-pulse">
+    <CardHeader>
+      <Skeleton className="h-7 w-48 mx-auto" />
+    </CardHeader>
+    <CardContent className="space-y-6">
+      <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
+        <Skeleton className="h-12 w-12 mx-auto mb-4 rounded-lg" />
+        <Skeleton className="h-5 w-3/4 mx-auto" />
+      </div>
+      <Skeleton className="h-[48px] w-full" />
+    </CardContent>
+  </Card>
+);
+
+const PdfUpload = dynamic(() => import('@/components/pdf-upload'), {
+  ssr: false,
+  loading: () => <PdfUploadSkeleton />,
+});
 
 export default function Home() {
   const [mcqs, setMcqs] = useState<Mcq[] | null>(null);

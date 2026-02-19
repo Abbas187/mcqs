@@ -5,6 +5,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { FileUp, Loader2, FileText } from 'lucide-react';
+import * as pdfjs from 'pdfjs-dist';
+
+// Set the workerSrc for pdfjs
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.mjs`;
 
 interface PdfUploadProps {
   onGenerate: (pdfText: string) => void;
@@ -41,9 +45,6 @@ export default function PdfUpload({ onGenerate, setIsLoading, setError }: PdfUpl
     const reader = new FileReader();
     reader.onload = async (e) => {
       try {
-        const pdfjs = await import('pdfjs-dist/build/pdf.mjs');
-        pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.mjs`;
-
         const typedArray = new Uint8Array(e.target?.result as ArrayBuffer);
         const pdf = await pdfjs.getDocument(typedArray).promise;
         let fullText = '';
